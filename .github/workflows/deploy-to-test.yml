@@ -12,16 +12,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: latest
+      - name: Setup yarn
+        uses: mskelton/setup-yarn@v4.0.0
 
-      - run: pnpm install
+      - name: Install dependencies
+        run: yarn install
 
-      - run: PUBLIC_SITE=https://zenithwebdesign.be/projects/jolafun/ PUBLIC_BASE=/projects/jolafun/ pnpm build
+      - name: Build frontend
+        run: yarn build
 
       - name: 📂 Upload files
         uses: SamKirkland/FTP-Deploy-Action@4.3.2
