@@ -1,0 +1,9 @@
+services:
+  develop:
+    container_name: jolafun-dev
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+    volumes:
+      - ..:/workspace/jolafun:cached
+    command: sleep infinity
